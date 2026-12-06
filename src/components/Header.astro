@@ -9,6 +9,15 @@
             />
         </a>
 
+        <nav class="navbar-shortcuts" aria-label="ページ内ショートカット">
+            <a href="#message">挨拶</a>
+            <a href="#Description">仕事内容</a>
+            <a href="#mission">経営理念</a>
+            <a href="#projects">施工実績</a>
+            <a href="#Recruitment">応募要領</a>
+            <a href="#information">企業情報</a>
+        </nav>
+
         <button
             class="menu-toggle"
             type="button"
@@ -30,13 +39,12 @@
         </div>
 
         <div class="navbar-menu__links">
-            <a href="#top"><span class="navbar-menu__number">01</span><span>トップ</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
-            <a href="#message"><span class="navbar-menu__number">02</span><span>挨拶</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
-            <a href="#Description"><span class="navbar-menu__number">03</span><span>仕事内容</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
-            <a href="#mission"><span class="navbar-menu__number">04</span><span>経営理念</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
-            <a href="#projects"><span class="navbar-menu__number">05</span><span>施工実績</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
-            <a href="#Recruitment"><span class="navbar-menu__number">06</span><span>応募要領</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
-            <a href="#information"><span class="navbar-menu__number">07</span><span>企業情報</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
+            <a href="#message"><span class="navbar-menu__number">01</span><span>挨拶</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
+            <a href="#Description"><span class="navbar-menu__number">02</span><span>仕事内容</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
+            <a href="#mission"><span class="navbar-menu__number">03</span><span>経営理念</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
+            <a href="#projects"><span class="navbar-menu__number">04</span><span>施工実績</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
+            <a href="#Recruitment"><span class="navbar-menu__number">05</span><span>応募要領</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
+            <a href="#information"><span class="navbar-menu__number">06</span><span>企業情報</span><svg class="navbar-menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z" /></svg></a>
         </div>
 
     </nav>
@@ -48,16 +56,17 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 64px;
-    background: transparent;
-    border-bottom: 1px solid transparent;
+    height: 88px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.8);
     z-index: 1000;
-    box-shadow: none;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     visibility: visible;
-    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .navbar.is-visible {
+    height: 64px;
     background: #ffffff;
     border-bottom-color: #e5e7eb;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -85,12 +94,57 @@
 .navbar-logo {
     display: block;
     flex: 0 1 auto;
-    width: clamp(170px, 24vw, 240px);
+    width: clamp(180px, 26vw, 260px);
+    transition: width 0.25s ease;
 }
 
 .navbar-logo img {
     width: 100%;
     height: auto;
+}
+
+.navbar-shortcuts {
+    display: none;
+    align-items: center;
+    gap: clamp(1rem, 1.5vw, 1.5rem);
+}
+
+.navbar-shortcuts a {
+    position: relative;
+    padding: 0.65rem 0.05rem;
+    color: #4b5563;
+    font-size: clamp(1rem, 1.1vw, 1.1rem);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.navbar-shortcuts a::after {
+    position: absolute;
+    right: 0;
+    bottom: 0.35rem;
+    left: 0;
+    height: 2px;
+    background: #61ccf4;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+.navbar-shortcuts a:hover,
+.navbar-shortcuts a:focus-visible {
+    color: #215f9a;
+}
+
+.navbar-shortcuts a:hover::after,
+.navbar-shortcuts a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.navbar-shortcuts a:focus-visible {
+    outline: 2px solid #215f9a;
+    outline-offset: 3px;
 }
 
 .menu-toggle {
@@ -157,7 +211,7 @@
 
 .navbar-menu__eyebrow {
     margin-bottom: 6px;
-    color: #d9434e;
+    color: #1f2937;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.2em;
@@ -236,6 +290,49 @@
     pointer-events: none;
 }
 
+@media (min-width: 1024px) {
+    .navbar-container {
+        gap: 1.5rem;
+    }
+
+    .navbar-logo {
+        width: clamp(210px, 20vw, 270px);
+    }
+
+    .navbar.is-visible .navbar-logo {
+        width: clamp(160px, 17vw, 220px);
+    }
+
+    .navbar-shortcuts {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .menu-toggle,
+    .menu-backdrop,
+    .navbar-menu {
+        display: none;
+    }
+}
+
+@media (max-width: 1023px) {
+    .navbar {
+        height: 76px;
+    }
+
+    .navbar.is-visible {
+        height: 64px;
+    }
+
+    .navbar-logo {
+        width: clamp(180px, 26vw, 260px);
+    }
+
+    .navbar.is-visible .navbar-logo {
+        width: clamp(150px, 20vw, 200px);
+    }
+}
+
 @media (max-width: 600px) {
     .navbar-menu {
         width: 100vw;
@@ -246,6 +343,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .navbar-logo,
+    .navbar-shortcuts a,
+    .navbar-shortcuts a::after,
     .navbar-menu,
     .menu-backdrop,
     .navbar-menu__links a {
@@ -293,6 +394,12 @@
         const closeMenu = () => {
             setMenuOpen(false);
         };
+
+        window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+            if (event.matches && toggleButton.getAttribute('aria-expanded') === 'true') {
+                closeMenu();
+            }
+        });
 
         toggleButton.addEventListener('click', () => {
             setMenuOpen(toggleButton.getAttribute('aria-expanded') !== 'true');
