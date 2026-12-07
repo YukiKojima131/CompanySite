@@ -1,146 +1,72 @@
 <section id="top" class="section top-hero">
-    <div class="container top-content">
-        <div class="top-card">
-            <h1 class="top-heading">日本の鉄道を、<span class="top-heading-keep">支える</span>、繋ぐ、<span class="future-word">未来</span>を創る</h1>
-
-            <div class="top-text">
-                <p>私たち横浜TLC合同会社は、日本の動脈である鉄道の安全を支える電車線工事のプロフェッショナル集団です。</p>
-                <p>日常の移動を上側から支える「誇り」を胸にこれからも高度な技術力でお客様の期待に応え安心・安全な鉄道インフラの未来に貢献してまいります。</p>
-            </div>
-
-            <div class="top-actions">
-                <a class="top-button top-button-primary" href="#Description">
-                    仕事内容を見る
-                    <span aria-hidden="true">→</span>
-                </a>
-                <a class="top-button top-button-secondary" href="#Recruitment">
-                    採用情報を見る
-                    <span aria-hidden="true">→</span>
-                </a>
-            </div>
+    <div class="container">
+        <div class="top-heading">
+            <h2>『日本の鉄道を、支える、繋ぐ、<span class="future-word">未来</span>を創る』</h2>
         </div>
-
-        <div class="top-visual" aria-hidden="true">
-            <img
-                class="top-visual-image top-visual-image-first"
-                src="/image/Header_1.jpg"
-                alt=""
-                width="1200"
-                height="900"
-                fetchpriority="high"
-            >
-            <img
-                class="top-visual-image top-visual-image-second"
-                src="/image/Header_2.jpg"
-                alt=""
-                width="1200"
-                height="900"
-            >
+        <div class="top-text">
+            <p>
+                私たち横浜TLC合同会社は、日本の動脈である鉄道の安全を支える<br class="wide-break">電車線工事のプロフェッショナル集団です。
+            </p>
+            <p>
+                日常の移動を裏側から支える「誇り」を胸に<br class="wide-break">これからも高度な技術力でお客様の期待に応え<br class="wide-break">安心・安全な鉄道インフラの未来に貢献してまいります。
+            </p>
         </div>
+    </div>
+    <div class="top-actions">
+        <a class="top-button top-button-primary" href="#Description">
+            仕事内容を見る
+            <span aria-hidden="true">→</span>
+        </a>
+        <a class="top-button top-button-secondary" href="#Recruitment">
+            採用情報を見る
+            <span aria-hidden="true">→</span>
+        </a>
     </div>
 </section>
 
 <style>
 .top-hero {
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: clamp(6.5rem, 15vh, 9rem) 0 clamp(3rem, 8vh, 5rem);
+    padding: clamp(2rem, 8vh, 5.5rem) 0;
+    background:
+        linear-gradient(
+        rgb(248, 248, 248),
+        rgba(248, 248, 248, 0.8)
+        ),
+        url("/image/mission.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     display: flex;
     align-items: center;
-    background:
-        radial-gradient(circle at 88% 18%, rgba(97, 204, 244, 0.16), transparent 30%),
-        linear-gradient(rgba(245, 248, 251, 0.76), rgba(245, 248, 251, 0.84)),
-        url("/image/mission.png") center / cover no-repeat;
-}
-
-.container.top-content {
-    display: grid;
-    grid-template-areas: "copy visual";
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    width: min(1400px, calc(100% - 48px));
-}
-
-.top-visual {
-    position: relative;
-    grid-area: visual;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border: 1px solid rgba(33, 95, 154, 0.12);
-    border-radius: 22px;
-    background: #dce8f1;
-    box-shadow: 0 24px 56px rgba(15, 42, 66, 0.16);
-}
-
-.top-visual-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.top-visual-image-first {
-    animation: top-background-fade 12s infinite;
-}
-
-.top-visual-image-second {
-    animation: top-background-fade 12s -6s infinite;
-}
-
-@keyframes top-background-fade {
-    0%,
-    40% {
-        opacity: 1;
-    }
-
-    50%,
-    90% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
-}
-
-.top-card {
-    grid-area: copy;
-    width: 100%;
-    padding: clamp(2rem, 4.3vw, 4rem);
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    border-left: 5px solid #61ccf4;
-    border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 18px 48px rgba(15, 42, 66, 0.08);
+    justify-content: center;
 }
 
 .top-heading {
-    margin: 0 0 1.25rem;
+    margin-bottom: clamp(1rem, 3vh, 1.5rem);
+}
+
+.top-heading h2 {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
     color: #1f2937;
-    font-size: clamp(2.1rem, 4vw, 3.75rem);
-    font-weight: 800;
-    line-height: 1.38;
-    letter-spacing: 0.035em;
-    text-wrap: balance;
+    line-height: 1.4;
+    text-align: center;
 }
 
 .future-word {
-    color: #215f9a;
+    color: #215F9A;
 }
 
 .top-text {
-    display: grid;
-    gap: 0.55rem;
+    font-weight: 400;
+    font-size: clamp(1.05rem, 1.7vw, 1.45rem);
+    line-height: 1.8;
     color: #4b5563;
-    font-size: clamp(1.02rem, 1.65vw, 1.2rem);
-    line-height: 1.85;
+    display: grid;
+    gap: clamp(1rem, 2.5vh, 1.5rem);
+    text-align: center;
 }
 
 .top-text p {
@@ -148,10 +74,14 @@
 }
 
 .top-actions {
+    position: absolute;
+    right: clamp(3rem, 6vw, 5rem);
+    bottom: clamp(3rem, 6vh, 4rem);
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 0.75rem;
-    margin-top: 1.75rem;
 }
 
 .top-button {
@@ -195,67 +125,21 @@
     background: #eef8fc;
 }
 
-@media (min-width: 761px) {
-    .top-heading-keep {
-        white-space: nowrap;
-    }
-}
-
-@media (min-width: 1024px) {
-    .container.top-content {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-        gap: clamp(1.25rem, 3vw, 2.75rem);
-    }
-
-    .top-card {
-        padding: clamp(2.25rem, 4.5vw, 4.5rem);
-    }
-}
-
-@media (max-width: 760px) {
-    .top-hero {
-        min-height: auto;
-        padding-top: calc(64px + 2rem);
-        padding-bottom: 2rem;
-    }
-
-    .container.top-content {
-        grid-template-areas:
-            "copy"
-            "visual";
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1rem;
-    }
-
-    .top-visual {
-        border-radius: 16px;
-    }
-
-    .top-card {
-        border-left-width: 4px;
-        border-radius: 14px;
-        padding: clamp(1.5rem, 5.5vw, 2.25rem);
-    }
-
-    .top-heading {
-        font-size: clamp(2.1rem, 8.5vw, 3rem);
-        line-height: 1.45;
+@media (max-width: 640px) {
+    .top-text .wide-break {
+        display: none;
     }
 
     .top-actions {
-        display: none;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.5rem;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .top-visual-image,
     .top-button {
-        animation: none;
-        transition: none;
-    }
-
-    .top-visual-image-second {
-        display: none;
+        min-height: 3rem;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
     }
 }
 </style>
