@@ -84,6 +84,28 @@ const { id, title, inline = false } = Astro.props;
     rotate: 90deg;
 }
 
+.toggle-item::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    opacity: 0;
+    transition: grid-template-rows 0.3s ease, opacity 0.2s ease;
+}
+
+.toggle-item[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+@supports (transition-behavior: allow-discrete) {
+    .toggle-item::details-content {
+        transition:
+            grid-template-rows 0.3s ease,
+            opacity 0.2s ease,
+            content-visibility 0.3s allow-discrete;
+    }
+}
+
 .toggle-item__title {
     width: 100%;
     padding-right: 1.5rem;
@@ -93,18 +115,22 @@ const { id, title, inline = false } = Astro.props;
 }
 
 .toggle-item__content {
-    padding: 0.3em 2em 1.5em;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 2em;
+    transition: padding 0.3s ease;
+}
+
+.toggle-item[open] .toggle-item__content {
+    padding-top: 0.3em;
+    padding-bottom: 1.5em;
 }
 
 .toggle-item__content--inline {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-}
-
-.toggle-item--inline[open] .toggle-item__content--inline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
+    gap: 1.5rem;
 }
 
 .toggle-item__detail :global(p) {
@@ -124,7 +150,10 @@ const { id, title, inline = false } = Astro.props;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .toggle-item__summary {
+    .toggle-item__summary,
+    .toggle-item__summary::after,
+    .toggle-item__content,
+    .toggle-item::details-content {
         transition: none;
     }
 
@@ -148,7 +177,7 @@ const { id, title, inline = false } = Astro.props;
         padding-left: 1.5em;
     }
 
-    .toggle-item--inline[open] .toggle-item__content--inline {
+    .toggle-item__content--inline {
         grid-template-columns: minmax(0, 1fr);
     }
 }
