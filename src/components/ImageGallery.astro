@@ -5,15 +5,24 @@ interface ImageGalleryProps {
     caption?: string;
     fit?: "cover" | "contain";
     interaction?: "controls" | "wheel" | "controls-wheel";
+    showArrows?: boolean;
 }
 
-const { images = [], alt = "会社の写真", caption = "", fit = "cover", interaction = "controls" } = Astro.props as ImageGalleryProps;
+const { images = [], alt = "会社の写真", caption = "", fit = "cover", interaction = "controls", showArrows = false } = Astro.props as ImageGalleryProps;
 ---
 
-<div class:list={["image-gallery", `image-gallery--${fit}`]} data-image-gallery data-interaction={interaction}>
+<div class:list={["image-gallery", `image-gallery--${fit}`, { "image-gallery--with-arrows": showArrows }]} data-image-gallery data-interaction={interaction}>
     <div class="image-gallery__viewport">
-        {images.length > 1 && interaction !== "wheel" && <button type="button" class="image-gallery__hit-area image-gallery__hit-area--prev" aria-label="前の画像"></button>}
-        {images.length > 1 && interaction !== "wheel" && <button type="button" class="image-gallery__hit-area image-gallery__hit-area--next" aria-label="次の画像"></button>}
+        {images.length > 1 && interaction !== "wheel" && (
+            <button type="button" class="image-gallery__hit-area image-gallery__hit-area--prev" aria-label="前の画像">
+                {showArrows && <span class="material-icons image-gallery__arrow-icon" aria-hidden="true">chevron_left</span>}
+            </button>
+        )}
+        {images.length > 1 && interaction !== "wheel" && (
+            <button type="button" class="image-gallery__hit-area image-gallery__hit-area--next" aria-label="次の画像">
+                {showArrows && <span class="material-icons image-gallery__arrow-icon" aria-hidden="true">chevron_right</span>}
+            </button>
+        )}
 
         {images.map((src: string, index: number) => (
             <figure
@@ -73,6 +82,43 @@ const { images = [], alt = "会社の写真", caption = "", fit = "cover", inter
                 dot.setAttribute('aria-current', index === currentIndex ? 'true' : 'false');
             });
         };
+
+        const viewport = gallery.querySelector<HTMLElement>('.image-gallery__viewport');
+        if (gallery.classList.contains('image-gallery--with-arrows') && viewport) {
+            let touchStart: { x: number; y: number; pointerId: number } | null = null;
+            let ignoreClickUntil = 0;
+
+            viewport.addEventListener('pointerdown', (event: PointerEvent) => {
+                if (event.pointerType !== 'touch') return;
+                touchStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+            }, { passive: true });
+
+            window.addEventListener('pointerup', (event: PointerEvent) => {
+                const start = touchStart;
+                if (event.pointerType !== 'touch' || !start || start.pointerId !== event.pointerId) return;
+
+                const deltaX = event.clientX - start.x;
+                const deltaY = event.clientY - start.y;
+                touchStart = null;
+
+                if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return;
+
+                updateSlide(currentIndex + (deltaX < 0 ? 1 : -1));
+                ignoreClickUntil = Date.now() + 500;
+            }, { passive: true });
+
+            window.addEventListener('pointercancel', (event: PointerEvent) => {
+                if (touchStart?.pointerId === event.pointerId) touchStart = null;
+            }, { passive: true });
+
+            gallery.addEventListener('click', (event: MouseEvent) => {
+                if (Date.now() > ignoreClickUntil || !(event.target instanceof Node) || !viewport.contains(event.target)) return;
+
+                ignoreClickUntil = 0;
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }, true);
+        }
 
         prevButton?.addEventListener('click', () => updateSlide(currentIndex - 1));
         nextButton?.addEventListener('click', () => updateSlide(currentIndex + 1));

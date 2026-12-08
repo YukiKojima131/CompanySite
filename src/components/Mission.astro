@@ -3,16 +3,16 @@ import ImageGallery from "./ImageGallery.astro";
 import ToggleItem from "./ToggleItem.astro";
 
 const missionImages = [
-    "/image/R_Mission1.jpg",
-    "/image/R_Mission2.jpg",
-    "/image/R_Mission3.jpg",
-    "/image/R_Mission4.jpg",
-    "/image/R_Mission5.jpg",
-    "/image/R_Mission6.jpg",
-    "/image/R_Mission7.jpg",
-    "/image/R_Mission8.jpg",
-    "/image/R_Mission9.jpg",
-    "/image/R_Mission10.jpg",
+    "/image/mission/R_Mission1.jpg",
+    "/image/mission/R_Mission2.jpg",
+    "/image/mission/R_Mission3.jpg",
+    "/image/mission/R_Mission4.jpg",
+    "/image/mission/R_Mission5.jpg",
+    "/image/mission/R_Mission6.jpg",
+    "/image/mission/R_Mission7.jpg",
+    "/image/mission/R_Mission8.jpg",
+    "/image/mission/R_Mission9.jpg",
+    "/image/mission/R_Mission10.jpg",
 ];
 ---
 
@@ -56,7 +56,7 @@ const missionImages = [
                 私たちは、技術と心の両面から、これからの鉄道インフラの未来を明るく照らし続けます。
             </p>
         </article>
-        <ImageGallery images={missionImages} alt="経営理念の写真" fit="contain" interaction="controls-wheel" />
+        <ImageGallery images={missionImages} alt="経営理念の写真" fit="contain" interaction="controls-wheel" showArrows />
     </div>
 </section>
 

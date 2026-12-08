@@ -13,11 +13,11 @@
             <div class="recruitment-contact__details">
                 <p class="recruitment-contact__phone">
                     <span>電話：</span>
-                    <strong>080-8762-5911</strong>
+                    <strong><a href="tel:+818087625911">080-8762-5911</a></strong>
                 </p>
                 <p class="recruitment-contact__email">
                     <span>メール：</span>
-                    <strong>yokohama.tlc.llc@gmail.com</strong>
+                    <strong><a href="mailto:yokohama.tlc.llc@gmail.com">yokohama.tlc.llc@gmail.com</a></strong>
                 </p>
                 <p class="recruitment-contact__hours">
                     <span>電話受付時間：</span>
@@ -73,5 +73,41 @@
 .section-Description {
     --card-bg: #ffffff;
     background: #f8f8f8;
+}
+
+.recruitment-contact__details a {
+    display: inline-block;
+    color: #215f9a;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.recruitment-contact__details a:focus-visible {
+    outline: 2px solid #61ccf4;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .recruitment-contact__details a:hover:not(:focus-visible) {
+        animation: recruitment-link-hover 0.45s ease-out;
+    }
+}
+
+@keyframes recruitment-link-hover {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    45% {
+        transform: translateY(-3px) scale(1.03);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recruitment-contact__details a:hover:not(:focus-visible) {
+        animation: none;
+    }
 }
 </style>
